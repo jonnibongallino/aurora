@@ -1,0 +1,1 @@
+{ "name": "aurora", "private": true, "type": "module", "scripts": { "test": "node test/prova.mjs" }, "devDependencies": { "manifold-3d": "3.0.1", "three": "0.170.0" } }
