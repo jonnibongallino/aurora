@@ -14,7 +14,6 @@ main{padding:28px 28px 40px}h1{font:400 46px/1 TUTU,serif;color:var(--rosso)}h2{
 .riga{display:flex;align-items:center;gap:12px}input[type=range]{flex:1;min-width:0;accent-color:var(--rosso);height:32px}input[type=number]{width:84px;font:600 20px system-ui;padding:6px 8px;border:2px solid var(--notte);background:#fff;color:var(--notte)}
 .nota{font-size:14px;margin-top:8px}.dati{margin-top:10px;font-size:14px;font-variant-numeric:tabular-nums}
 .scarica{display:grid;grid-template-columns:1fr 1fr;gap:8px}.scarica button{font:400 19px/1 TUTU,serif;padding:16px 8px;border:0;background:var(--notte);color:#fff;cursor:pointer}.scarica button:disabled{opacity:.4;cursor:default}
-.avviso{background:var(--giallo);padding:12px 14px;margin-top:22px;font-size:14px}
 :focus-visible{outline:3px solid var(--rosso);outline-offset:2px}#lettere button:focus-visible{outline-color:var(--notte)}
 #scena{position:sticky;top:0;height:100vh;background:var(--cielo);min-width:0}#scena canvas{display:block;touch-action:none}#stato{position:absolute;left:20px;bottom:16px;font-size:14px}
 @media(max-width:820px){body{grid-template-columns:minmax(0,1fr)}#scena{order:-1;height:44vh;position:relative}main{padding:20px 16px 32px}}
@@ -28,7 +27,6 @@ main{padding:28px 28px 40px}h1{font:400 46px/1 TUTU,serif;color:var(--rosso)}h2{
   <p class="nota">Avvolgi una striscia di carta attorno al dito, fai un segno dove si chiude e misurala con il righello.</p>
   <h2>Il modello 3D</h2><div class="scarica"><button id="stl" disabled>Scarica STL</button><button id="mf" disabled>Scarica 3MF</button></div>
   <p class="nota">Per stamparlo: appoggiato com’è, senza supporti, strati da 0,12 mm, bordo (brim) da 4 mm, pieno al 100%. La lettera è al contrario apposta: si raddrizza timbrando.</p>
-  <p class="avviso"><strong>È un pezzo piccolo.</strong> Se finisce in bocca può soffocare. Non è adatto sotto i 3 anni; con i più piccoli va usato solo con un adulto accanto.</p>
   <p class="nota">Font TUTU, licenza Open Font License.</p>
 </main>
 <div id="scena"><p id="stato" role="status">Preparo l’anello…</p></div>

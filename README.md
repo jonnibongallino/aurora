@@ -21,8 +21,6 @@ Poi apri http://localhost:8123.
 
 La lettera è al contrario apposta: si raddrizza timbrando.
 
-**È un pezzo piccolo: rischio di soffocamento.** Non è adatto sotto i 3 anni; con i più piccoli va usato solo con un adulto accanto.
-
 ## Com'è fatto
 
 - `anello.js`: costruisce l'anello (fascia, zoccolo, lettera a terrazze) con [Manifold](https://github.com/elalish/manifold)
