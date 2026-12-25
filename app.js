@@ -22,9 +22,9 @@ function aggiorna() {
     for (let i = 0; i < n; i++) { const t = [0, 1, 2].map(j => r.punti[r.tri[3 * i + j]]); (t.every(p => p[1] < min) ? F : P).push(...t.flat()); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P.concat(F), 3)); g.computeVertexNormals(); g.addGroup(0, P.length / 3, 0); g.addGroup(P.length / 3, F.length / 3, 1);
     pezzo.geometry.dispose(); pezzo.geometry = g; spigoli.geometry.dispose(); spigoli.geometry = new THREE.EdgesGeometry(g, 20); disegna();
-    $('taglia').textContent = it(giro - 40, giro % 1 ? 1 : 0); $('foro').textContent = `${it(r.foro)} mm`; $('ingombro').textContent = `${r.misure.map(x => it(x, 0)).join(' × ')} mm`; $('segno').textContent = lettera;
+    $('taglia').textContent = it(giro - 40, giro % 1 ? 1 : 0); $('foro').textContent = `${it(r.foro)} mm`; $('ingombro').textContent = `${r.misure.map(x => it(x, 0)).join(' × ')} mm`;
     history.replaceState(null, '', `#${lettera}-${giro}`);
-    $('stato').textContent = 'Trascina per girare l’anello'; $('stl').disabled = $('mf').disabled = false;
+    $('stato').textContent = ''; $('stl').disabled = $('mf').disabled = false;
   } catch (e) { console.error(e); $('stato').textContent = 'Questo anello non è riuscito: prova un’altra misura.'; $('stl').disabled = $('mf').disabled = true; }
 }
 const largo = () => { $('num').style.width = `${.8 * Math.max(2, $('num').value.replace(/\D/g, '').length) + ($('num').value.includes('.') ? .3 : 0)}em`; };

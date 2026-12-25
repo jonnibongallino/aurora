@@ -1,20 +1,20 @@
 <!doctype html>
 <html lang="it">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aurora, anelli da timbrare</title>
+<title>Aurora, generatore di anelli tipografici</title>
 <meta name="description" content="Scegli una lettera, misura il dito, scarica il tuo anello-timbro da stampare in 3D.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M2 0h4l2 2v4l-2 2h-4l-2-2v-4zM3 2l-1 1v2l1 1h2l1-1v-2l-1-1z' fill-rule='evenodd'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:TUTU;src:url(font/TUTU.ttf);font-display:block}
 @font-face{font-family:Pitto;src:url(font/TUTU-PITTOGRAMMI.ttf);font-display:block}
-:root{color-scheme:light;--n:#111;--b:#fff;--filo:#bdbdbd;--m:clamp(16px,2.4vw,40px)}
+:root{color-scheme:light;--n:#111;--b:#fff;--filo:#bdbdbd;--m:clamp(16px,2.4vw,40px);--t:clamp(56px,6.3vw,112px)}
 *{box-sizing:border-box;margin:0}
 body{background:var(--b);color:var(--n);font:14px/1.45 Helvetica,Arial,sans-serif}
 .p{font-family:Pitto;font-weight:400}
 .app{display:grid;grid-template-columns:minmax(360px,5fr) 7fr;min-height:100vh}
 main{padding:var(--m)}
-h1{font:400 clamp(56px,6.3vw,112px)/.9 TUTU,serif;white-space:nowrap}h1 .p{font-size:.86em;line-height:0}
-.sotto{font:400 clamp(18px,1.6vw,26px)/1.1 TUTU,serif;margin-top:12px}
+h1{font:400 var(--t)/.9 TUTU,serif;white-space:nowrap}h1 .p{font-size:.86em;line-height:0}
+.sotto{font:400 calc(var(--t)*.23)/1.1 TUTU,serif;margin-top:12px;white-space:nowrap}
 section{border-top:1px solid var(--filo);margin-top:20px;padding-top:12px}
 h2{font:400 14px/1.45 Helvetica,Arial,sans-serif;margin-bottom:8px}
 #lettere{display:grid;grid-template-columns:repeat(7,1fr);margin:0 -6px}
@@ -43,17 +43,16 @@ ol{padding-left:18px;max-width:46ch}li{margin-top:4px}
 #scena{position:sticky;top:0;height:100vh;min-width:0;border-left:1px solid var(--filo);overflow:hidden;background:var(--b)}
 #scena canvas{display:block;touch-action:pan-y;cursor:grab}#scena canvas:active{cursor:grabbing}
 #stato{position:absolute;left:var(--m);bottom:var(--m);max-width:22ch}
-.impronta{position:absolute;right:var(--m);bottom:var(--m);text-align:right}.impronta b{display:block;font:400 clamp(56px,8vw,124px)/.9 TUTU,serif;margin-bottom:8px}
 footer{border-top:1px solid var(--filo);padding:var(--m) 0 0;overflow:hidden;position:relative;background:var(--b)}
 footer .p{white-space:nowrap;line-height:1;user-select:none;text-align:center;display:flex;justify-content:center;gap:.1em}
 .paese{font-size:clamp(40px,5vw,72px)}.grano{font-size:clamp(28px,3.4vw,50px);margin-top:14px}
 footer p{padding:22px var(--m);max-width:90ch}a{color:inherit;text-underline-offset:3px}
-@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}#scena{order:-1;height:40vh;height:40svh;border-left:0;border-bottom:1px solid var(--filo);z-index:2}h1{font-size:min(16vw,116px)}#stato{bottom:12px;max-width:14ch}.impronta{bottom:12px}.impronta b{font-size:52px;margin-bottom:4px}#lettere button{font-size:36px;height:50px}#num{font-size:68px}}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}#scena{order:-1;height:40vh;height:40svh;border-left:0;border-bottom:1px solid var(--filo);z-index:2}:root{--t:min(16vw,116px)}#stato{bottom:12px;max-width:14ch}#lettere button{font-size:36px;height:50px}#num{font-size:68px}}
 @media(max-width:380px){.scarica{grid-template-columns:1fr}}
 </style>
 <div class="app">
 <main>
-  <h1 aria-label="Aurora">AUR<span class="p" aria-hidden="true">f</span>RA</h1><p class="sotto">Anelli da timbrare, su misura</p>
+  <h1 aria-label="Aurora">AUR<span class="p" aria-hidden="true">f</span>RA</h1><p class="sotto">Generatore di anelli tipografici</p>
   <section><h2 id="tl">Lettera</h2><div id="lettere" role="group" aria-labelledby="tl"></div></section>
   <section><h2>Giro del dito</h2>
     <div class="misura"><label><input type="number" inputmode="decimal" id="num" min="38" max="72" step="0.5" value="47" aria-label="Giro del dito in millimetri"><span>mm</span></label>
@@ -65,7 +64,7 @@ footer p{padding:22px var(--m);max-width:90ch}a{color:inherit;text-underline-off
   <section><h2>Modello 3D</h2><div class="scarica"><button id="stl" disabled>Scarica STL</button><button id="mf" disabled>Scarica 3MF</button></div>
     <details><summary>Come si stampa</summary><ol><li>Lascialo appoggiato com’è, senza supporti.</li><li>Strati da 0,12 mm, riempimento 100%.</li><li>Bordo (brim) da 4 mm, primo strato lento.</li></ol></details></section>
 </main>
-<div id="scena"><p id="stato" role="status">Preparo l’anello</p><p class="impronta"><b id="segno" aria-hidden="true">A</b>Timbra così</p></div>
+<div id="scena"><p id="stato" role="status">Preparo l’anello</p></div>
 </div>
 <footer><div class="p paese" aria-hidden="true">lnb1xy0Rtb1n0xlb1ny0xt</div><div class="p grano" aria-hidden="true">dddddddddddAddddddddddddddddRddddddddd</div>
 <p>Lettere e pittogrammi: <a href="https://github.com/lascuolaopensource/xyz-tuturano-font-TUTU">TUTU</a>, La Scuola Open Source, Tuturano 2026, licenza Open Font License. <a href="https://github.com/jonnibongallino/aurora">Codice del progetto</a></p></footer>

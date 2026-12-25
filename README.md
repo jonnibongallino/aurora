@@ -1,6 +1,6 @@
 # Aurora
 
-Anelli da timbrare, su misura. Scegli una lettera, misura il dito, scarica il modello 3D e stampalo.
+Generatore di anelli tipografici: ogni anello è anche un timbro. Scegli una lettera, misura il dito, scarica il modello 3D e stampalo.
 
 Il configuratore è una pagina statica: l'anello viene costruito nel browser, senza server e senza inviare dati.
 
