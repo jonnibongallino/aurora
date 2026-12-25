@@ -31,4 +31,4 @@ La lettera è al contrario apposta: si raddrizza timbrando.
 
 ## Crediti
 
-Font **TUTU**, licenza SIL Open Font License (`font/OFL.txt`). Licenze delle librerie in `vendor/`.
+Font **TUTU** e **TUTU Pittogrammi** di [La Scuola Open Source](https://github.com/lascuolaopensource/xyz-tuturano-font-TUTU), Tuturano 2026, licenza SIL Open Font License (`font/OFL.txt`). Licenze delle librerie in `vendor/`.
